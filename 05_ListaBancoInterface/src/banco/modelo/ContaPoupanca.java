@@ -1,3 +1,5 @@
+package banco.modelo;
+
 // Exercício 2: o saldo pode ficar negativo, desde que não ultrapasse o limite
 public class ContaPoupanca extends ContaBancaria {
 

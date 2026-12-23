@@ -1,3 +1,7 @@
+package banco.modelo;
+
+import banco.relatorio.Imprimivel;
+
 // Exercício 1
 // Implementa Imprimivel para que o Banco possa mostrar os dados de qualquer conta. Como a
 // classe é abstrata, quem escreve o método mostrarDados são as subclasses (exercício 4).

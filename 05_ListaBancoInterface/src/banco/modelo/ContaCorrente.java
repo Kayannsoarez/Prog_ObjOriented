@@ -1,3 +1,5 @@
+package banco.modelo;
+
 // Exercício 2: a taxa de operação é descontada em todo saque e depósito, e o saldo nunca
 // pode ficar negativo.
 public class ContaCorrente extends ContaBancaria {

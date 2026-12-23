@@ -1,5 +1,9 @@
+package banco.modelo;
+
 import java.util.ArrayList;
 import java.util.List;
+
+import banco.relatorio.Imprimivel;
 
 public class Banco implements Imprimivel {
 

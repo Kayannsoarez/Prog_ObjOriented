@@ -1,4 +1,12 @@
+package banco.app;
+
 import java.util.Scanner;
+
+import banco.modelo.Banco;
+import banco.modelo.ContaBancaria;
+import banco.modelo.ContaCorrente;
+import banco.modelo.ContaPoupanca;
+import banco.relatorio.Relatorio;
 
 // Exercício 9: menu interativo do banco
 public class MainBanco {

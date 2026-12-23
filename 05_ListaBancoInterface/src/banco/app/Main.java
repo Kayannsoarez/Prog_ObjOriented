@@ -1,3 +1,10 @@
+package banco.app;
+
+import banco.modelo.ContaBancaria;
+import banco.modelo.ContaCorrente;
+import banco.modelo.ContaPoupanca;
+import banco.relatorio.Relatorio;
+
 // Exercício 6
 public class Main {
 

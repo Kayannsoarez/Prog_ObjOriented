@@ -1,3 +1,5 @@
+package banco.relatorio;
+
 // Exercício 5
 public class Relatorio {
 
