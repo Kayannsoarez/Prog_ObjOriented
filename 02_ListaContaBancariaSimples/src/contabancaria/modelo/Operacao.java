@@ -1,3 +1,5 @@
+package contabancaria.modelo;
+
 // Uma operação já realizada. Não tem métodos set, para o extrato não poder ser alterado.
 public class Operacao {
 

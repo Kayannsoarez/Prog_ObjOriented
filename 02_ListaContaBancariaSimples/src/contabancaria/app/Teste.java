@@ -1,3 +1,5 @@
+package contabancaria.app;
+
 // Questão 3: por que o código do enunciado não compila?
 //
 // O atributo x é de instância: só existe dentro de um objeto Teste. O método main é

@@ -1,3 +1,5 @@
+package contabancaria.modelo;
+
 public class Cliente {
 
     private int id;

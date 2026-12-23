@@ -1,3 +1,8 @@
+package contabancaria.app;
+
+import contabancaria.modelo.Cliente;
+import contabancaria.modelo.Conta;
+
 public class Main {
 
     public static void main(String[] args) {
