@@ -1,3 +1,5 @@
+package contabancaria.modelo;
+
 // Exercício 1
 public class ContaEspecial extends Conta {
 

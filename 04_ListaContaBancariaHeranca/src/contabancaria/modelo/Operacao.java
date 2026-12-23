@@ -1,3 +1,5 @@
+package contabancaria.modelo;
+
 // Exercício 8: a classe passa a ser abstrata, porque toda operação agora é um Saque ou uma
 // Transferencia. O atributo tipo saiu, porque a própria subclasse já indica o tipo.
 public abstract class Operacao {

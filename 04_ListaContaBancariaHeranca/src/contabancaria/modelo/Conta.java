@@ -1,3 +1,5 @@
+package contabancaria.modelo;
+
 import java.util.ArrayList;
 import java.util.List;
 

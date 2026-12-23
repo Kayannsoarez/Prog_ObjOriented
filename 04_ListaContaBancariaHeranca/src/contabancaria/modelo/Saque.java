@@ -1,3 +1,5 @@
+package contabancaria.modelo;
+
 // Exercício 6
 public class Saque extends Operacao {
 

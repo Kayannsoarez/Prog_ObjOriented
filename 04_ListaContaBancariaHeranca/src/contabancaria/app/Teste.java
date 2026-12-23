@@ -1,3 +1,12 @@
+package contabancaria.app;
+
+import contabancaria.modelo.Cliente;
+import contabancaria.modelo.Conta;
+import contabancaria.modelo.ContaEspecial;
+import contabancaria.modelo.Operacao;
+import contabancaria.modelo.Saque;
+import contabancaria.modelo.Transferencia;
+
 // Exercício 9: testa cada modificação feita no projeto
 public class Teste {
 

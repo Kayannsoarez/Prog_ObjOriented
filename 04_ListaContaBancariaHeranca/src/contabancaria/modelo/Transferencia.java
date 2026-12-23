@@ -1,3 +1,5 @@
+package contabancaria.modelo;
+
 // Exercício 3
 public class Transferencia extends Operacao {
 
