@@ -1,54 +1,47 @@
-import java.util.Scanner;
-import java.util.ArrayList;
-import java.util.List;
-
 public class Main {
+
     public static void main(String[] args) {
-        Cliente cliente = new Cliente(01, "Kayann");
-        Conta conta = new Conta(11, 1000, cliente);
 
+        // Questão 2: conta com saldo inicial de R$ 100,00
+        Conta conta = new Conta(11, 100, new Cliente(1, "Kayann"));
+        System.out.println(conta);
 
-        Operacao saque = new Operacao("Sacar", 0.0);
-        Operacao deposito = new Operacao("Depositar", 0.0);
+        System.out.println("\n| Operações |");
+        depositar(conta, 50);
+        depositar(conta, 200);
+        depositar(conta, 1);
+        sacar(conta, 350);
+        // Este saque falha: só resta R$ 1,00 na conta.
+        sacar(conta, 10);
 
-        System.out.println("| Conta Bancária |");
-        System.out.println("Cliente: " + conta.getCliente().nome);
-        System.out.println("Conta: " + conta.getNumero() + " | " + "Saldo: " + conta.getSaldo());
+        System.out.println("\n| Extrato completo |");
+        System.out.print(conta.getExtrato());
 
+        System.out.println("\n| Últimas 2 operações |");
+        System.out.print(conta.getExtrato(2));
 
-        System.out.println("\n| Operação Realizada |");
-        deposito.setValor(50.0);
-        conta.depositar(deposito);
-        System.out.println("Deposito: " + deposito.getValor() + " R$");
-        System.out.println("Saldo Atual:" + conta.saldo);
+        // Resposta da questão 2: 100 + 50 + 200 + 1 - 350 = R$ 1,00
+        System.out.printf("%nValor que restou na conta: R$ %.2f%n", conta.getSaldo());
+    }
 
+    // Faz o depósito e informa ao usuário se deu certo
+    private static void depositar(Conta conta, double valor) {
+        if (conta.depositar(valor)) {
+            System.out.printf("Depósito de R$ %.2f realizado. Saldo: R$ %.2f%n",
+                    valor, conta.getSaldo());
+        } else {
+            System.out.printf("Falha no depósito de R$ %.2f: o valor deve ser positivo.%n", valor);
+        }
+    }
 
-        System.out.println("\n| Operação Realizada |");
-        deposito.setValor(200.0);
-        conta.depositar(deposito);
-        System.out.println("Deposito: " + deposito.getValor() + " R$");
-        System.out.println("Saldo Atual:" + conta.saldo);
-
-
-        System.out.println("\n| Operação Realizada |");
-        deposito.setValor(1.0);
-        conta.depositar(deposito);
-        System.out.println("Deposito: " + deposito.getValor() + " R$");
-        System.out.println("Saldo Atual:" + conta.saldo);
-
-
-        System.out.println("\n| Operação Realizada |");
-        saque.setValor(350.0);
-        conta.sacar(saque);
-        System.out.println("Saque: " + saque.getValor() + " R$");
-        System.out.println("Saldo Atual:" + conta.saldo);
-
-
-        System.out.println("\n| Operação Realizada |");
-        saque.setValor(10.0);
-        conta.sacar(saque);
-        System.out.println("Saque: " + saque.getValor() + " R$");
-        System.out.println("Saldo Atual:" + conta.saldo);
-
+    // Faz o saque e informa ao usuário se deu certo
+    private static void sacar(Conta conta, double valor) {
+        if (conta.sacar(valor)) {
+            System.out.printf("Saque de R$ %.2f realizado. Saldo: R$ %.2f%n",
+                    valor, conta.getSaldo());
+        } else {
+            System.out.printf("Falha no saque de R$ %.2f: valor inválido ou saldo insuficiente. "
+                    + "Saldo: R$ %.2f%n", valor, conta.getSaldo());
+        }
     }
 }

@@ -1,51 +1,27 @@
+import java.util.ArrayList;
 import java.util.List;
 
 public class Conta {
 
-    int numero;
-    double saldo;
-    List<Operacao> listOp;
-    Cliente cliente;
-
-    public Conta() {
-
-    }
-
-    public Conta(int numero, double saldo, List<Operacao> listOp, Cliente cliente) {
-        this.numero = numero;
-        this.saldo = saldo;
-        this.listOp = listOp;
-        this.cliente = cliente;
-    }
+    private int numero;
+    private double saldo;
+    private Cliente cliente;
+    private List<Operacao> operacoes;
 
     public Conta(int numero, double saldo, Cliente cliente) {
         this.numero = numero;
         this.saldo = saldo;
         this.cliente = cliente;
+        this.operacoes = new ArrayList<>();
     }
 
+    // Questão 1a: guardar e retornar o número da conta
     public int getNumero() {
         return numero;
     }
 
     public void setNumero(int numero) {
         this.numero = numero;
-    }
-
-    public double getSaldo() {
-        return saldo;
-    }
-
-    public void setSaldo(double saldo) {
-        this.saldo = saldo;
-    }
-
-    public List<Operacao> getListOp() {
-        return listOp;
-    }
-
-    public void setListOp(List<Operacao> listOp) {
-        this.listOp = listOp;
     }
 
     public Cliente getCliente() {
@@ -56,44 +32,58 @@ public class Conta {
         this.cliente = cliente;
     }
 
-    @Override
-    public String toString() {
-        return "Conta{" + "numero=" + numero + ", saldo=" + saldo +
-                ", listOp=" + listOp + ", cliente=" + cliente + '}';
+    // O saldo não tem método set: só muda por saque ou depósito.
+    public double getSaldo() {
+        return saldo;
     }
 
-    // Methods
-
-    public String printExtrato() {
-        return this.listOp.toString();
+    // Questões 1b e 1e: o valor do depósito deve ser positivo.
+    // Retorna true se o depósito foi realizado.
+    public boolean depositar(double valor) {
+        if (valor > 0) {
+            saldo += valor;
+            operacoes.add(new Operacao("Depósito", valor));
+            return true;
+        }
+        return false;
     }
 
-    public String printExtrato(int nOp) {
-        String aux, extrato = null;
-        if (nOp <= this.listOp.size()) {
-            for (int i = this.listOp.size() - 1; i >= 0; i--) {
-                aux = this.listOp.get(i).toString();
-                extrato = extrato.concat(aux);
-            }
+    // Questões 1b e 1e: o valor do saque deve ser positivo e não pode passar do saldo.
+    // Retorna true se o saque foi realizado.
+    public boolean sacar(double valor) {
+        if (valor > 0 && valor <= saldo) {
+            saldo -= valor;
+            operacoes.add(new Operacao("Saque", valor));
+            return true;
+        }
+        return false;
+    }
+
+    // Questão 1c: extrato de todas as operações
+    public String getExtrato() {
+        return getExtrato(operacoes.size());
+    }
+
+    // Questão 1d: extrato das últimas n operações, da mais antiga para a mais recente.
+    // Se n for maior que o total, retorna todas.
+    public String getExtrato(int n) {
+        if (operacoes.isEmpty()) {
+            return "Nenhuma operação realizada.\n";
+        }
+        if (n <= 0) {
+            return "O número de operações deve ser positivo.\n";
+        }
+        String extrato = "";
+        int inicio = Math.max(0, operacoes.size() - n);
+        for (int i = inicio; i < operacoes.size(); i++) {
+            extrato += operacoes.get(i) + "\n";
         }
         return extrato;
     }
-    public boolean sacar(Operacao operacao){
-        if(operacao.getTypeOp() == "Sacar"){
-            if(operacao.getValor()<=this.saldo && operacao.getValor()>0){
-                this.saldo -= operacao.getValor();
-                return true;
-            }
-        }
-        return false;
-    }
-    public boolean depositar(Operacao operacao){
-        if(operacao.getTypeOp() == "Depositar"){
-            if(operacao.getValor()>=0){
-                this.saldo += operacao.getValor();
-                return true;
-            }
-        }
-        return false;
+
+    @Override
+    public String toString() {
+        return String.format("Conta %d | Cliente: %s | Saldo: R$ %.2f",
+                numero, cliente.getNome(), saldo);
     }
 }

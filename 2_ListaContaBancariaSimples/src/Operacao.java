@@ -1,33 +1,24 @@
+// Uma operação já realizada. Não tem métodos set, para o extrato não poder ser alterado.
 public class Operacao {
 
-    String typeOp;
-    double valor;
+    private String tipo;
+    private double valor;
 
-    public Operacao() {
-
-    }
-
-    public Operacao(String typeOp, double valor) {
-        this.typeOp = typeOp;
+    public Operacao(String tipo, double valor) {
+        this.tipo = tipo;
         this.valor = valor;
     }
 
-    public String getTypeOp() {
-        return typeOp;
-    }
-    public void setTypeOp(String typeOp) {
-        this.typeOp = typeOp;
+    public String getTipo() {
+        return tipo;
     }
 
     public double getValor() {
         return valor;
     }
-    public void setValor(double valor) {
-        this.valor = valor;
-    }
 
     @Override
     public String toString() {
-        return "Operacao{" + "typeOp='" + typeOp + '\'' + ", valor=" + valor + '}';
+        return String.format("%s: R$ %.2f", tipo, valor);
     }
 }
