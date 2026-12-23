@@ -1,3 +1,9 @@
+package agenda.app;
+
+import agenda.modelo.Agenda;
+import agenda.modelo.Contato;
+import agenda.modelo.Telefone;
+
 public class Main {
 
     public static void main(String[] args) {

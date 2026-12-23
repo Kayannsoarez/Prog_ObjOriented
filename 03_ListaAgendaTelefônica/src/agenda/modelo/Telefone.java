@@ -1,3 +1,5 @@
+package agenda.modelo;
+
 public class Telefone {
 
     private String numero;
